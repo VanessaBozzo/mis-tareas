@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Tareas</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+
+  <!-- CSS externo -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="encabezado-principal shadow-sm" id="inicio">
+    <nav class="navbar navbar-expand-lg container py-3">
+      <a class="navbar-brand marca-app" href="#inicio">Mis Tareas</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuNavegacion"
+        aria-controls="menuNavegacion"
+        aria-expanded="false"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuNavegacion">
+        <ul class="navbar-nav ms-auto text-center">
+          <li class="nav-item">
+            <a class="nav-link enlace-menu" href="#inicio">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link enlace-menu" href="#crear-tarea">Crear tarea</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link enlace-menu" href="#seccion-tareas">Ver tareas</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container text-center py-5">
+      <h1 class="titulo-principal mb-3">MIS TAREAS</h1>
+      <p class="subtitulo-principal mx-auto">
+        Organiza tus actividades académicas de forma simple, visual y ordenada.
+      </p>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="contenido-principal">
+
+    <!-- Sección de presentación -->
+    <section class="container py-5 seccion-presentacion">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <div class="caja-presentacion h-100">
+            <h2 class="titulo-seccion text-center text-lg-start mb-3">¡Te doy la bienvenida estudiante!</h2>
+            <p class="texto-presentacion">
+              Esta aplicación permite registrar, organizar y visualizar tareas académicas de forma sencilla.
+              Puedes crear nuevas tareas, buscar información, filtrar resultados y cambiar su estado según tu avance.
+            </p>
+            <p class="texto-presentacion mb-0">
+              La idea es ayudarte a mantener tus actividades en orden con una interfaz clara, moderna y fácil de usar.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="contenedor-imagen-presentacion text-center">
+            <img
+              src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80"
+              alt="Espacio de estudio con cuadernos y computador"
+              class="img-fluid imagen-presentacion"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección crear tarea -->
+    <section class="container py-5" id="crear-tarea">
+      <div class="caja-formulario">
+        <h2 class="titulo-seccion text-center mb-4">Crear tarea</h2>
+
+        <div id="mensajeEdicion" class="alert alert-warning d-none text-center" role="alert">
+          Estás editando una tarea. Realiza los cambios y luego presiona <strong>Guardar cambios</strong>.
+        </div>
+
+        <form id="formularioTarea" novalidate>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label for="titulo" class="form-label etiqueta-formulario">Título de la tarea</label>
+              <input
+                type="text"
+                class="form-control campo-formulario"
+                id="titulo"
+                name="titulo"
+                placeholder="Ejemplo: SUMATIVA 2"
+                minlength="3"
+                maxlength="50"
+                required
+                autocomplete="off"
+              >
+              <small class="mensaje-error" id="errorTitulo"></small>
+            </div>
+
+            <div class="col-md-6">
+              <label for="ramo" class="form-label etiqueta-formulario">Ramo</label>
+              <input
+                type="text"
+                class="form-control campo-formulario"
+                id="ramo"
+                name="ramo"
+                list="listaRamos"
+                placeholder="Ejemplo: FRONT END"
+                minlength="3"
+                maxlength="30"
+                required
+                autocomplete="off"
+              >
+              <datalist id="listaRamos"></datalist>
+              <small class="mensaje-error" id="errorRamo"></small>
+            </div>
+
+            <div class="col-md-6">
+              <label for="fechaLimite" class="form-label etiqueta-formulario">Fecha límite</label>
+              <input
+                type="date"
+                class="form-control campo-formulario"
+                id="fechaLimite"
+                name="fechaLimite"
+                required
+              >
+              <small class="mensaje-error" id="errorFecha"></small>
+            </div>
+
+            <div class="col-md-6">
+              <label for="prioridad" class="form-label etiqueta-formulario">Prioridad</label>
+              <select
+                class="form-select campo-formulario"
+                id="prioridad"
+                name="prioridad"
+                required
+              >
+                <option value="">Selecciona una prioridad</option>
+                <option value="Alta">Alta</option>
+                <option value="Media">Media</option>
+                <option value="Baja">Baja</option>
+              </select>
+              <small class="mensaje-error" id="errorPrioridad"></small>
+            </div>
+
+            <div class="col-12">
+              <label for="descripcion" class="form-label etiqueta-formulario">Descripción</label>
+              <textarea
+                class="form-control campo-formulario"
+                id="descripcion"
+                name="descripcion"
+                rows="4"
+                placeholder="Describe brevemente la tarea"
+                minlength="5"
+                maxlength="150"
+                required
+              ></textarea>
+              <small class="mensaje-error" id="errorDescripcion"></small>
+            </div>
+          </div>
+
+          <div class="text-center mt-4 d-flex justify-content-center gap-3 flex-wrap">
+            <button type="submit" class="btn boton-principal px-4 py-2" id="btnGuardarTarea">
+              Agregar tarea
+            </button>
+
+            <button type="button" class="btn boton-secundario px-4 py-2 d-none" id="btnCancelarEdicion">
+              Cancelar edición
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Sección buscador y filtros -->
+    <section class="container py-5">
+      <div class="caja-filtros">
+        <h2 class="titulo-seccion text-center mb-4">Buscar y filtrar tareas</h2>
+
+        <div class="row g-3">
+          <div class="col-lg-4 col-md-6">
+            <label for="buscador" class="form-label etiqueta-formulario">Buscar tarea</label>
+            <input
+              type="text"
+              class="form-control campo-formulario"
+              id="buscador"
+              placeholder="Buscar por título, ramo o descripción"
+            >
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <label for="filtroEstado" class="form-label etiqueta-formulario">Estado</label>
+            <select class="form-select campo-formulario" id="filtroEstado">
+              <option value="Activas">Activas</option>
+              <option value="Pendiente">Pendientes</option>
+              <option value="Completada">Completadas</option>
+              <option value="Eliminada">Eliminadas</option>
+            </select>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <label for="filtroPrioridad" class="form-label etiqueta-formulario">Prioridad</label>
+            <select class="form-select campo-formulario" id="filtroPrioridad">
+              <option value="Todas">Todas</option>
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <label for="filtroRamo" class="form-label etiqueta-formulario">Ramo</label>
+            <select class="form-select campo-formulario" id="filtroRamo">
+              <option value="Todos">Todos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button type="button" class="btn boton-secundario px-4 py-2" id="btnLimpiarFiltros">
+            Limpiar filtros
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección resumen -->
+    <section class="container pb-4">
+      <div class="row g-3 text-center">
+        <div class="col-md-3">
+          <div class="caja-resumen resumen-clickable" id="cardActivas" role="button" tabindex="0">
+            <h3 class="titulo-resumen">Activas</h3>
+            <p class="numero-resumen" id="totalTareas">0</p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="caja-resumen resumen-clickable" id="cardPendientes" role="button" tabindex="0">
+            <h3 class="titulo-resumen">Pendientes</h3>
+            <p class="numero-resumen" id="tareasPendientes">0</p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="caja-resumen resumen-clickable" id="cardCompletadas" role="button" tabindex="0">
+            <h3 class="titulo-resumen">Completadas</h3>
+            <p class="numero-resumen" id="tareasCompletadas">0</p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="caja-resumen resumen-clickable resumen-eliminadas" id="cardEliminadas" role="button" tabindex="0">
+            <h3 class="titulo-resumen">Eliminadas</h3>
+            <p class="numero-resumen numero-eliminadas" id="tareasEliminadas">0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección ver tareas -->
+    <section class="container py-5" id="seccion-tareas">
+      <h2 class="titulo-seccion text-center mb-4">Ver tareas</h2>
+
+      <div id="mensajeSinTareas" class="mensaje-vacio text-center">
+        No hay tareas registradas todavía.
+      </div>
+
+      <div id="contenedorTareas" class="contenedor-tareas">
+        <!-- Las tarjetas se crearán dinámicamente con JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-principal mt-auto">
+    <div class="container text-center py-3">
+      <p class="mb-0 texto-footer">
+        © <span id="anioActual"></span> Aplicación Mis Tareas - Todos los derechos reservados | Vanessa Bozzo - Front End - INACAP
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS CDN -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- JavaScript externo -->
+  <script src="script.js"></script>
+</body>
+</html>

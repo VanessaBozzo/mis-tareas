@@ -1,0 +1,539 @@
+/* =========================
+   ESTILOS GENERALES
+========================= */
+:root {
+  --celeste-claro: #C8EDED;
+  --rosa-claro: #FDD4E3;
+  --verde-agua: #80B0AA;
+  --crema-suave: #F9EAC1;
+  --rosa-medio: #FDB3CA;
+  --blanco: #FFFFFF;
+  --gris-texto: #3F3F3F;
+  --gris-suave: #6B7280;
+  --fondo-general: #FAF8F5;
+  --borde-suave: #E8E3DD;
+  --sombra-suave: 0 8px 20px rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 12px 28px rgba(0, 0, 0, 0.12);
+  --radio-grande: 22px;
+  --radio-mediano: 16px;
+  --transicion: all 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--fondo-general);
+  color: var(--gris-texto);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================
+   HEADER
+========================= */
+.encabezado-principal {
+  background: linear-gradient(135deg, var(--celeste-claro), var(--rosa-claro));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.marca-app {
+  color: var(--gris-texto);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.marca-app:hover {
+  color: var(--verde-agua);
+}
+
+.enlace-menu {
+  color: var(--gris-texto);
+  font-weight: 500;
+  margin-left: 0.6rem;
+  margin-right: 0.6rem;
+  transition: var(--transicion);
+}
+
+.enlace-menu:hover {
+  color: var(--verde-agua);
+}
+
+.titulo-principal {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gris-texto);
+}
+
+.subtitulo-principal {
+  max-width: 700px;
+  font-size: 1.1rem;
+  color: var(--gris-suave);
+  line-height: 1.7;
+}
+
+/* =========================
+   TÍTULOS DE SECCIÓN
+========================= */
+.titulo-seccion {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gris-texto);
+}
+
+/* =========================
+   CAJAS GENERALES
+========================= */
+.caja-presentacion,
+.caja-formulario,
+.caja-filtros,
+.caja-resumen {
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-suave);
+}
+
+.caja-presentacion,
+.caja-formulario,
+.caja-filtros {
+  padding: 2rem;
+}
+
+.caja-resumen {
+  padding: 1.5rem 1rem;
+  transition: var(--transicion);
+}
+
+.caja-resumen:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+/* =========================
+   PRESENTACIÓN
+========================= */
+.texto-presentacion {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--gris-suave);
+}
+
+.contenedor-imagen-presentacion {
+  background-color: rgba(255, 255, 255, 0.65);
+  padding: 1rem;
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-suave);
+}
+
+.imagen-presentacion {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: var(--radio-grande);
+}
+
+/* =========================
+   FORMULARIO
+========================= */
+.etiqueta-formulario {
+  font-weight: 600;
+  color: var(--gris-texto);
+  margin-bottom: 0.5rem;
+}
+
+.campo-formulario {
+  border-radius: 14px;
+  border: 1px solid #d6d6d6;
+  padding: 0.85rem 1rem;
+  box-shadow: none;
+  transition: var(--transicion);
+  background-color: #ffffff;
+}
+
+.campo-formulario:focus {
+  border-color: var(--verde-agua);
+  box-shadow: 0 0 0 0.2rem rgba(128, 176, 170, 0.2);
+}
+
+.campo-invalido {
+  border-color: #d9748e !important;
+  box-shadow: 0 0 0 0.2rem rgba(217, 116, 142, 0.14) !important;
+}
+
+.mensaje-error {
+  display: block;
+  min-height: 20px;
+  margin-top: 0.35rem;
+  color: #c95b76;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* =========================
+   BOTONES
+========================= */
+.boton-principal,
+.boton-secundario {
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: var(--transicion);
+}
+
+.boton-principal {
+  background-color: var(--verde-agua);
+  color: var(--blanco);
+}
+
+.boton-principal:hover {
+  background-color: #6a9892;
+  color: var(--blanco);
+  transform: translateY(-2px);
+}
+
+.boton-secundario {
+  background-color: var(--rosa-medio);
+  color: var(--gris-texto);
+}
+
+.boton-secundario:hover {
+  background-color: #f59ab9;
+  color: var(--gris-texto);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   RESUMEN
+========================= */
+.titulo-resumen {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--gris-texto);
+}
+
+.numero-resumen {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--verde-agua);
+}
+
+.resumen-eliminadas {
+  background-color: rgba(253, 212, 227, 0.55);
+}
+
+.numero-eliminadas {
+  color: #c06b8e;
+}
+
+.resumen-clickable {
+  cursor: pointer;
+}
+
+.resumen-clickable.activa-resumen {
+  border: 2px solid var(--verde-agua);
+  box-shadow: 0 0 0 0.2rem rgba(128, 176, 170, 0.18);
+}
+
+.resumen-clickable:focus {
+  outline: 2px solid var(--verde-agua);
+  outline-offset: 2px;
+}
+
+/* =========================
+   MENSAJE SIN TAREAS
+========================= */
+.mensaje-vacio {
+  background-color: rgba(249, 234, 193, 0.55);
+  border: 1px solid #ecdca8;
+  color: var(--gris-texto);
+  border-radius: var(--radio-mediano);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+/* =========================
+   CONTENEDOR DE TARJETAS
+========================= */
+.contenedor-tareas {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+/* =========================
+   TARJETAS DE TAREAS
+========================= */
+.tarjeta-tarea {
+  background-color: var(--blanco);
+  border-radius: var(--radio-mediano);
+  box-shadow: var(--sombra-suave);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 1.2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transicion);
+}
+
+.tarjeta-tarea:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-hover);
+}
+
+.tarjeta-tarea.completada {
+  border: 2px solid rgba(128, 176, 170, 0.45);
+}
+
+.tarjeta-tarea.eliminada {
+  border: 2px dashed rgba(217, 116, 142, 0.45);
+  background-color: #fffafb;
+}
+
+.titulo-tarea {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gris-texto);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.info-tarea {
+  font-size: 0.95rem;
+  color: var(--gris-suave);
+  margin-bottom: 0.45rem;
+  line-height: 1.5;
+}
+
+.texto-destacado {
+  font-weight: 600;
+  color: var(--gris-texto);
+}
+
+.descripcion-tarea {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--gris-suave);
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+/* =========================
+   ETIQUETAS DE PRIORIDAD Y ESTADO
+========================= */
+.contenedor-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.prioridad-alta {
+  background-color: #ffd6e2;
+  color: #8f4660;
+}
+
+.prioridad-media {
+  background-color: #fff0c7;
+  color: #8c6d1b;
+}
+
+.prioridad-baja {
+  background-color: #d7f4f4;
+  color: #3a6f6f;
+}
+
+.estado-pendiente {
+  background-color: #ffe6ee;
+  color: #9c4f69;
+}
+
+.estado-completada {
+  background-color: #d8efea;
+  color: #42776f;
+}
+
+.estado-eliminada {
+  background-color: #f8dce8;
+  color: #a85e7d;
+}
+
+/* =========================
+   BOTONES DENTRO DE TARJETA
+========================= */
+.acciones-tarea {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.boton-estado,
+.boton-editar,
+.boton-eliminar {
+  flex: 1;
+  min-width: 110px;
+  border: none;
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: var(--transicion);
+}
+
+.boton-estado {
+  background-color: var(--celeste-claro);
+  color: var(--gris-texto);
+}
+
+.boton-estado:hover {
+  background-color: #b0e1e1;
+  transform: translateY(-2px);
+}
+
+.boton-editar {
+  background-color: var(--crema-suave);
+  color: var(--gris-texto);
+}
+
+.boton-editar:hover {
+  background-color: #ecdca8;
+  transform: translateY(-2px);
+}
+
+.boton-eliminar {
+  background-color: var(--rosa-medio);
+  color: var(--gris-texto);
+}
+
+.boton-eliminar:hover {
+  background-color: #f59ab9;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer-principal {
+  margin-top: auto;
+  background-color: var(--verde-agua);
+}
+
+.texto-footer {
+  color: var(--blanco);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1400px) {
+  .contenedor-tareas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1200px) {
+  .titulo-principal {
+    font-size: 2.6rem;
+  }
+
+  .contenedor-tareas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .titulo-principal {
+    font-size: 2.3rem;
+  }
+
+  .subtitulo-principal {
+    font-size: 1rem;
+  }
+
+  .titulo-seccion {
+    font-size: 1.75rem;
+  }
+
+  .caja-presentacion,
+  .caja-formulario,
+  .caja-filtros {
+    padding: 1.5rem;
+  }
+
+  .contenedor-tareas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .enlace-menu {
+    margin: 0.35rem 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .titulo-principal {
+    font-size: 2rem;
+  }
+
+  .subtitulo-principal {
+    font-size: 0.95rem;
+  }
+
+  .titulo-seccion {
+    font-size: 1.5rem;
+  }
+
+  .caja-presentacion,
+  .caja-formulario,
+  .caja-filtros,
+  .caja-resumen {
+    padding: 1.2rem;
+  }
+
+  .contenedor-tareas {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones-tarea {
+    flex-direction: column;
+  }
+
+  .boton-estado,
+  .boton-editar,
+  .boton-eliminar {
+    width: 100%;
+  }
+
+  .imagen-presentacion {
+    max-height: 260px;
+  }
+}
